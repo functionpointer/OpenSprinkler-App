@@ -93,6 +93,15 @@ We welcome contributions to the OpenSprinkler app! If you'd like to contribute, 
 
 Please ensure your code adheres to the existing coding style and includes tests for any new functionality. Please note that during the `git commit` step, husky will automatically run grunt to check for syntax and styling errors before the commit will be accepted.
 
+## Local Deployment
+
+```bash
+npm install
+sudo npm -g install grunt-cli
+grunt generateScriptsJson
+cp -r . /var/www/Opensprinkler-App
+```
+
 ## Local Development
 
 Fork this repository then:

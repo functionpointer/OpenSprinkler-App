@@ -57,7 +57,10 @@ OSApp.Firmware.sendToOS = function( dest, type ) {
 			type: usePOST ? "POST" : "GET",
 			data: usePOST ? OSApp.Firmware.getUrlVars( dest ) : null,
 			dataType: type,
-			shouldRetry: function( xhr, current ) {
+			xhrFields: {
+        withCredentials: true
+      },
+      shouldRetry: function( xhr, current ) {
 				if ( xhr.status === 0 && xhr.statusText === "abort" || OSApp.Constants.http.RETRY_COUNT < current ) {
 					$.ajaxq.abort( queue );
 					return false;
