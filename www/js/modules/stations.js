@@ -205,7 +205,10 @@ OSApp.Stations.verifyRemoteStation = function( data, callback ) {
 	$.ajax( {
 		url: ( data.otc ? ( "https://cloud.openthings.io/forward/v1/" + data.otc ) : ( "http://" + data.ip + ":" + data.port ) ) + "/jo?pw=" + encodeURIComponent( OSApp.currentSession.pass ),
 		type: "GET",
-		dataType: "json"
+		dataType: "json",
+    xhrFields: {
+      withCredentials: true
+    }
 	} ).then(
 		function( result ) {
 			if ( typeof result !== "object" || !Object.prototype.hasOwnProperty.call(result,  "fwv" ) ) {
@@ -237,7 +240,10 @@ OSApp.Stations.convertRemoteToExtender = function( data ) {
 	$.ajax( {
 		url: comm,
 		type: "GET",
-		dataType: "json"
+		dataType: "json",
+    xhrFields: {
+     withCredentials: true
+    }
 	} );
 };
 
