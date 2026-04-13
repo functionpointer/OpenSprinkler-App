@@ -99,7 +99,8 @@ Please ensure your code adheres to the existing coding style and includes tests 
 npm install
 sudo npm -g install grunt-cli
 grunt generateScriptsJson
-cp -r . /var/www/Opensprinkler-App
+cp -r www /var/www/OpenSprinkler-App/
+cp -r build /var/www/OpenSprinkler-App/
 ```
 
 ## Local Development
